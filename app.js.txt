@@ -1,0 +1,58 @@
+const products = [
+ {id:1,name:"شاحن سريع",cat:"شواحن",retail:15000,wholesale:12000,cost:10000},
+ {id:2,name:"سماعة بلوتوث",cat:"سماعات",retail:25000,wholesale:21000,cost:18000}
+];
+
+let cart=[], sales=0, costSum=0;
+
+function show(list){
+ const p=document.getElementById("products");
+ p.innerHTML="";
+ list.forEach(x=>{
+  p.innerHTML+=`
+  <div class="product">
+   <h4>${x.name}</h4>
+   <p>مفرد: ${x.retail} د.ع</p>
+   <p>جملة: ${x.wholesale} د.ع</p>
+   <button onclick="add(${x.id},'retail')">مفرد</button>
+   <button onclick="add(${x.id},'wholesale')">جملة</button>
+  </div>`;
+ });
+}
+show(products);
+
+function filter(c){
+ show(c==="الكل"?products:products.filter(p=>p.cat===c));
+}
+
+function add(id,t){
+ const p=products.find(x=>x.id===id);
+ const price=t==="retail"?p.retail:p.wholesale;
+ cart.push({name:p.name,price,cost:p.cost});
+ update();
+}
+
+function update(){
+ document.getElementById("count").innerText=cart.length;
+ let total=0;
+ const ul=document.getElementById("cart");
+ ul.innerHTML="";
+ cart.forEach(i=>{
+  total+=i.price;
+  ul.innerHTML+=`<li>${i.name} - ${i.price}</li>`;
+ });
+ document.getElementById("total").innerText=total;
+}
+
+function checkout(){
+ cart.forEach(i=>{
+  sales+=i.price;
+  costSum+=i.cost;
+ });
+ document.getElementById("sales").innerText=sales;
+ document.getElementById("cost").innerText=costSum;
+ document.getElementById("profit").innerText=sales-costSum;
+ cart=[];
+ update();
+ alert("تم تسجيل الطلب بنجاح ✅");
+}

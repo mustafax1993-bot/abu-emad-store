@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>معرض أبو عماد للإلكترونيات</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d47a1">
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+</head>
+<body>
+
+<header>
+  <img src="icons/icon-192.png" class="logo">
+  <h1>معرض أبو عماد للإلكترونيات</h1>
+  <div class="cart">🛒 <span id="count">0</span></div>
+</header>
+
+<nav>
+  <button onclick="filter('الكل')">الكل</button>
+  <button onclick="filter('شواحن')">شواحن</button>
+  <button onclick="filter('سماعات')">سماعات</button>
+</nav>
+
+<main id="products"></main>
+
+<section class="box">
+<h3>سلة المشتريات</h3>
+<ul id="cart"></ul>
+<p>المجموع: <span id="total">0</span> د.ع</p>
+
+<h4>الدفع</h4>
+<label><input type="radio" name="pay" checked> عند الاستلام</label><br>
+<label><input type="radio" name="pay"> ماستر كارد</label><br>
+<label><input type="radio" name="pay"> زين كاش</label>
+
+<button onclick="checkout()">تأكيد الطلب</button>
+</section>
+
+<section class="box report">
+<h3>📊 التقارير</h3>
+<p>المبيعات: <span id="sales">0</span> د.ع</p>
+<p>الكلفة: <span id="cost">0</span> د.ع</p>
+<p>الربح: <span id="profit">0</span> د.ع</p>
+</section>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
